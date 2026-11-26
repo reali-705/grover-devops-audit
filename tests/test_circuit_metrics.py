@@ -21,7 +21,7 @@ def test_circuit_depth_increases_with_iterations() -> None:
     c1, _ = build_grover_circuit("101", iterations=1, include_measurements=False)
     c2, _ = build_grover_circuit("101", iterations=2, include_measurements=False)
 
-    assert c2.depth() > c1.depth()
+    assert c2.depth() > c1.depth()  # pyright: ignore[reportUnknownMemberType]
     assert sum(c2.count_ops().values()) > sum(c1.count_ops().values())
 
 

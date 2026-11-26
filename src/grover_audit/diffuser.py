@@ -32,20 +32,20 @@ def build_diffuser(num_qubits: int) -> QuantumCircuit:
     diffuser = QuantumCircuit(num_qubits, name=f"Diffuser({num_qubits}q)")
 
     # 1. Leva da base computacional para a superposição uniforme
-    diffuser.h(qubits)
+    diffuser.h(qubits)  # pyright: ignore[reportUnknownMemberType]
 
     # 2. Inverte os qubits para isolar |00...0> como estado de referência da reflexão
-    diffuser.x(qubits)
+    diffuser.x(qubits)  # pyright: ignore[reportUnknownMemberType]
 
     # 3. Aplica inversão de fase condicional em |11...1> (equivalente a |00...0> após X)
     if num_qubits == 1:
-        diffuser.z(0)
+        diffuser.z(0)  # pyright: ignore[reportUnknownMemberType]
     else:
         mcz = MCMTGate(ZGate(), num_ctrl_qubits=num_qubits - 1, num_target_qubits=1)
-        diffuser.append(mcz, qubits)
+        diffuser.append(mcz, qubits)  # pyright: ignore[reportUnknownMemberType]
 
     # 4. Desfaz as portas X e retorna à base computacional via Hadamard
-    diffuser.x(qubits)
-    diffuser.h(qubits)
+    diffuser.x(qubits)  # pyright: ignore[reportUnknownMemberType]
+    diffuser.h(qubits)  # pyright: ignore[reportUnknownMemberType]
 
     return diffuser

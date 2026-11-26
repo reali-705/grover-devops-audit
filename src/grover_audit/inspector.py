@@ -51,7 +51,7 @@ def inspect_statevector(
         )
 
     state = Statevector.from_instruction(circuit)
-    raw_probs = state.probabilities_dict(decimals=6)
+    raw_probs = state.probabilities_dict(decimals=6)  # pyright: ignore[reportUnknownVariableType, reportUnknownMemberType]
     raw_data = state.data
 
     num_states = 2**circuit.num_qubits
@@ -61,7 +61,7 @@ def inspect_statevector(
     for idx in range(num_states):
         bitstring = format(idx, f"0{circuit.num_qubits}b")
         amp = complex(raw_data[idx])
-        prob = float(raw_probs.get(bitstring, abs(amp) ** 2))
+        prob = float(raw_probs.get(bitstring, abs(amp) ** 2))  # pyright: ignore[reportUnknownArgumentType, reportUnknownMemberType]
         amplitudes[bitstring] = amp
         probabilities[bitstring] = prob
 
@@ -72,7 +72,7 @@ def inspect_statevector(
     return StateInspectionReport(
         target_state=target_state,
         num_qubits=circuit.num_qubits,
-        circuit_depth=int(circuit.depth()),
+        circuit_depth=int(circuit.depth()),  # pyright: ignore[reportUnknownMemberType]
         gate_counts=normalized_ops,
         amplitudes=amplitudes,
         probabilities=probabilities,

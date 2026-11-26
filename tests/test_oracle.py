@@ -12,8 +12,8 @@ def test_oracle_inverts_only_target_phase(target_state: str) -> None:
     """Verifica se o oráculo inverte o sinal apenas da amplitude do estado-alvo."""
     num_qubits = len(target_state)
     circuit = QuantumCircuit(num_qubits)
-    circuit.h(range(num_qubits))
-    circuit.compose(build_phase_oracle(target_state), inplace=True)
+    circuit.h(range(num_qubits))  # type: ignore[reportUnknownMemberType]
+    circuit.compose(build_phase_oracle(target_state), inplace=True)  # pyright: ignore[reportUnknownMemberType]
 
     state = Statevector.from_instruction(circuit)
     expected_amp = 1.0 / np.sqrt(2**num_qubits)

@@ -88,12 +88,12 @@ def build_grover_circuit(
     )
 
     # 1. Inicialização em superposição uniforme |s> = H^{\otimes n}|0\rangle^n
-    circuit.h(range(num_qubits))
+    circuit.h(range(num_qubits))  # pyright: ignore[reportUnknownMemberType]
 
     # 2. Repetição do bloco (Oráculo -> Difusor)
     for _ in range(applied_iterations):
-        circuit.compose(oracle, qubits=range(num_qubits), inplace=True)
-        circuit.compose(diffuser, qubits=range(num_qubits), inplace=True)
+        circuit.compose(oracle, qubits=range(num_qubits), inplace=True)  # pyright: ignore[reportUnknownMemberType]
+        circuit.compose(diffuser, qubits=range(num_qubits), inplace=True)  # pyright: ignore[reportUnknownMemberType]
 
     # 3. Medição opcional (essencial desativar antes de usar Statevector)
     if include_measurements:

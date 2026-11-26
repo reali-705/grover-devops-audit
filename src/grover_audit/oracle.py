@@ -58,17 +58,17 @@ def build_phase_oracle(target_state: str) -> QuantumCircuit:
     # 1. Mapeia o estado-alvo para |11...1> aplicando X onde o bit alvo é '0'
     zero_bit_qubits = [idx for idx, bit in enumerate(reversed_bits) if bit == "0"]
     for qubit in zero_bit_qubits:
-        oracle.x(qubit)
+        oracle.x(qubit)  # pyright: ignore[reportUnknownMemberType]
 
     # 2. Aplica fase -1 exclusivamente ao estado |11...1>
     if num_qubits == 1:
-        oracle.z(0)
+        oracle.z(0)  # pyright: ignore[reportUnknownMemberType]
     else:
         mcz = MCMTGate(ZGate(), num_ctrl_qubits=num_qubits - 1, num_target_qubits=1)
-        oracle.append(mcz, list(range(num_qubits)))
+        oracle.append(mcz, list(range(num_qubits)))  # pyright: ignore[reportUnknownMemberType]
 
     # 3. Descomputação (uncompute): restaura a base original
     for qubit in zero_bit_qubits:
-        oracle.x(qubit)
+        oracle.x(qubit)  # pyright: ignore[reportUnknownMemberType]
 
     return oracle
